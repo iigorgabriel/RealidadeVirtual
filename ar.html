@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Fazenda Virtual - CRUD de Árvores (AR)</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@2.2.2/aframe/build/aframe-ar.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { margin: 0; overflow: hidden; }
+    .panel { max-height: 45vh; overflow-y: auto; }
+  </style>
+</head>
+<body style="margin: 0; overflow: hidden;">
+  <!-- Painel compacto para AR -->
+  <div id="panel" class="panel panel-ar">
+    <h1>Fazenda em AR</h1>
+    <p class="modo">Aponte a câmera para o marcador HIRO</p>
+    <form id="form-crud">
+      <input type="hidden" id="item-id" value="">
+      <input type="text" id="nome" required placeholder="Nome da árvore">
+      <input type="text" id="descricao" placeholder="Descrição">
+      <select id="tipo">
+        <option value="pinheiro">Pinheiro</option>
+        <option value="frutifera">Frutífera</option>
+        <option value="palmeira">Palmeira</option>
+      </select>
+      <input type="color" id="cor" value="#2E7D32">
+      <button type="submit">Plantar</button>
+      <button type="button" id="btn-cancel" style="display:none">Cancelar</button>
+    </form>
+    <ul id="lista-itens"></ul>
+    <button type="button" id="btn-refresh">Atualizar lista</button>
+    <a href="index.html" class="link-ar">Voltar ao VR</a>
+  </div>
+
+  <!-- Cena AR com marcador HIRO - itens aparecem sobre o marcador -->
+  <a-scene id="scene" embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    <a-marker-camera preset="hiro">
+      <a-entity id="container-itens"></a-entity>
+      <!-- Parede de controles CRUD (para óculos AR) -->
+      <a-entity id="parede-crud" position="0.35 0 0.15" rotation="0 90 0" scale="0.4 0.4 0.4">
+        <a-plane position="0 0 0" width="2" height="1.5" color="#8D6E63" material="roughness: 0.8"></a-plane>
+        <a-entity class="clickable btn-parede" data-action="criar" position="-0.42 0.38 0.02" geometry="primitive: plane; width: 0.4; height: 0.22" material="color: #27ae60; roughness: 0.7">
+          <a-text value="Criar (POST)" align="center" width="0.5" color="#fff" position="0 0 0.01"></a-text>
+        </a-entity>
+        <a-entity class="clickable btn-parede" data-action="atualizar" position="0.42 0.38 0.02" geometry="primitive: plane; width: 0.4; height: 0.22" material="color: #2196F3; roughness: 0.7">
+          <a-text value="Atualizar lista" align="center" width="0.45" color="#fff" position="0 0 0.01"></a-text>
+        </a-entity>
+        <a-entity class="clickable btn-parede" data-action="editar" position="-0.42 -0.38 0.02" geometry="primitive: plane; width: 0.4; height: 0.22" material="color: #FF9800; roughness: 0.7">
+          <a-text value="Editar (PUT)" align="center" width="0.5" color="#fff" position="0 0 0.01"></a-text>
+        </a-entity>
+        <a-entity class="clickable btn-parede" data-action="excluir" position="0.42 -0.38 0.02" geometry="primitive: plane; width: 0.4; height: 0.22" material="color: #e74c3c; roughness: 0.7">
+          <a-text value="Excluir (DELETE)" align="center" width="0.55" color="#fff" position="0 0 0.01"></a-text>
+        </a-entity>
+      </a-entity>
+    </a-marker-camera>
+  </a-scene>
+
+  <script src="js/crud.js"></script>
+  <script src="js/scene-manager.js"></script>
+  <script src="js/app-ar.js"></script>
+</body>
+</html>
